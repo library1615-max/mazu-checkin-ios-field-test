@@ -5,11 +5,14 @@ if (surveyButton) {
   surveyButton.querySelector('span:last-child').textContent = '問卷調查';
 }
 const radius = 50;
+const rearmRadius = 80;
+const rearmDelayMs = 30000;
 const maxAccuracy = 30;
+const maxLocationAgeMs = 30000;
 const locationOptions = { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 };
 const photoInputs = ['photo1', 'photo2'];
 const records = new Map();
-const reminders = new Set();
+const reminderStates = new Map();
 const nearby = new Map();
 const previewUrls = [];
 const recordUrls = [];
@@ -21,6 +24,72 @@ let touring = false;
 let database;
 let installPrompt;
 let currentJourney;
+let lastPosition;
+let restartTimer = null;
+let audioContext;
+let audioEnabled = false;
+let wakeLockSentinel = null;
+let wakeLockRequested = false;
+const debugEvents = [];
+
+function isIos() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function isStandalone() { return window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true; }
+function addDebugEvent(type, detail) {
+  debugEvents.unshift({ time: new Date().toISOString(), type, detail });
+  debugEvents.splice(100);
+  try { localStorage.setItem('mazu_ios_field_debug_v1', JSON.stringify(debugEvents)); } catch {}
+  renderDebug();
+}
+function loadDebugEvents() {
+  try { const saved = JSON.parse(localStorage.getItem('mazu_ios_field_debug_v1') || '[]'); if (Array.isArray(saved)) debugEvents.push(...saved.slice(0, 100)); } catch {}
+}
+function formatTime(value) { return value ? new Date(value).toLocaleString('zh-TW', { hour12: false }) : '尚未取得'; }
+function nearestTemple(coords) { return temples.filter(hasCoordinates).map(temple => ({ temple, distance: distanceMetres(coords, temple) })).sort((a, b) => a.distance - b.distance)[0]; }
+function renderDebug() {
+  const status = $('debugStatus');
+  if (!status) return;
+  const nearest = lastPosition ? nearestTemple(lastPosition.coords) : null;
+  const permission = navigator.permissions?.query ? '可查詢（實際狀態於定位請求後確認）' : 'Safari 未提供 Permissions API 查詢';
+  const rows = [
+    ['裝置／瀏覽器', `${isIos() ? 'iOS / iPhone 或 iPad' : '非 iOS'}｜${navigator.userAgent}`],
+    ['Safari／PWA 模式', isStandalone() ? '加入主畫面（standalone）' : '瀏覽器分頁模式'],
+    ['GPS 狀態', touring ? (document.hidden ? '巡禮已暫停（頁面背景）' : '巡禮監看中') : '未啟動'],
+    ['定位權限', permission],
+    ['定位精度', lastPosition ? `${Math.round(lastPosition.coords.accuracy)} m` : '尚未取得'],
+    ['最近宮廟', nearest ? nearest.temple.name : '尚未取得'],
+    ['宮廟距離', nearest ? `${Math.round(nearest.distance)} m` : '尚未取得'],
+    ['最後定位更新', formatTime(lastPosition?.timestamp)],
+    ['音效', audioEnabled ? '已由使用者啟用（僅前景提醒）' : '未啟用'],
+    ['Wake Lock', wakeLockSentinel ? '保持螢幕開啟中' : (wakeLockRequested ? '要求中／暫不可用' : '未啟用')],
+    ['頁面狀態', document.hidden ? '背景／鎖屏' : '前景']
+  ];
+  status.replaceChildren(...rows.flatMap(([label, value]) => { const dt = document.createElement('dt'); dt.textContent = label; const dd = document.createElement('dd'); dd.textContent = value; return [dt, dd]; }));
+  $('debugEvents').replaceChildren(...debugEvents.slice(0, 20).map(entry => { const item = document.createElement('li'); item.textContent = `${formatTime(entry.time)}｜${entry.type}｜${entry.detail}`; return item; }));
+  $('enableAudio').textContent = audioEnabled ? '提醒音效已啟用' : '啟用提醒音效';
+  $('wakeLock').textContent = wakeLockSentinel ? '關閉保持螢幕開啟' : '保持螢幕開啟';
+}
+async function enableAudio() {
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context) throw new Error('此瀏覽器不支援 Web Audio。');
+  audioContext ||= new Context();
+  await audioContext.resume();
+  audioEnabled = audioContext.state === 'running';
+  addDebugEvent('音效', audioEnabled ? '使用者已啟用前景提醒音效' : '音效未能啟用');
+  return audioEnabled;
+}
+function playArrivalSound() {
+  if (!audioEnabled || !audioContext || document.hidden) return;
+  const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain();
+  oscillator.frequency.setValueAtTime(880, audioContext.currentTime); gain.gain.setValueAtTime(0.0001, audioContext.currentTime); gain.gain.exponentialRampToValueAtTime(0.16, audioContext.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.45);
+  oscillator.connect(gain).connect(audioContext.destination); oscillator.start(); oscillator.stop(audioContext.currentTime + 0.46);
+}
+async function setWakeLock(enabled) {
+  wakeLockRequested = enabled;
+  if (!enabled) { await wakeLockSentinel?.release(); wakeLockSentinel = null; addDebugEvent('Wake Lock', '使用者已關閉'); renderDebug(); return; }
+  if (!navigator.wakeLock?.request) { addDebugEvent('Wake Lock', '此瀏覽器不支援 Screen Wake Lock API'); renderDebug(); return; }
+  try { wakeLockSentinel = await navigator.wakeLock.request('screen'); wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; renderDebug(); }); addDebugEvent('Wake Lock', '保持螢幕開啟已啟用'); } catch (error) { addDebugEvent('Wake Lock', `無法啟用：${error.message}`); }
+  renderDebug();
+}
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -236,32 +305,60 @@ function renderArrival() {
   }
 }
 
-function handleWatch({ coords }) {
+function handleWatch(position) {
   if (!touring || document.hidden) return;
+  const { coords } = position;
+  lastPosition = position;
   showPosition(coords);
-  if (coords.accuracy > maxAccuracy) {
+  const age = Date.now() - position.timestamp;
+  if (age > maxLocationAgeMs) {
+    $('locationStatus').textContent = '定位資料已超過 30 秒，正在等待新的位置。';
+    addDebugEvent('定位略過', `資料過期 ${Math.round(age / 1000)} 秒`);
+    renderDebug();
+    return;
+  }
+  if (!Number.isFinite(coords.accuracy) || coords.accuracy > maxAccuracy) {
     $('locationStatus').textContent = '定位精度不足，正在等待更準確的位置。';
+    addDebugEvent('定位略過', `精度 ${Math.round(coords.accuracy)}m（需 ≤ ${maxAccuracy}m）`);
+    renderDebug();
     return;
   }
   $('locationStatus').textContent = '巡禮進行中，接近已開放站點時會提醒。';
   let changed = false;
   for (const temple of temples.filter(hasCoordinates)) {
-    if (distanceMetres(coords, temple) <= radius) {
-      if (!reminders.has(temple.id) && !records.get(temple.id)?.verified) {
-        reminders.add(temple.id);
+    const distance = distanceMetres(coords, temple);
+    const state = reminderStates.get(temple.id) || { armed: true, outsideSince: null };
+    if (distance <= radius) {
+      state.outsideSince = null;
+      if (state.armed && !records.get(temple.id)?.verified) {
+        state.armed = false;
         nearby.set(temple.id, temple);
         changed = true;
+        addDebugEvent('50m 提醒', `${temple.name}，距離 ${Math.round(distance)}m，精度 ${Math.round(coords.accuracy)}m`);
+        playArrivalSound();
       }
-    } else if (nearby.delete(temple.id)) {
-      changed = true;
+    } else if (distance >= rearmRadius) {
+      if (state.outsideSince === null) state.outsideSince = Date.now();
+      if (!state.armed && Date.now() - state.outsideSince >= rearmDelayMs) {
+        state.armed = true;
+        addDebugEvent('提醒重設', `${temple.name} 已離開 ${rearmRadius}m 超過 30 秒`);
+      }
+      if (nearby.delete(temple.id)) changed = true;
+    } else {
+      state.outsideSince = null;
+      if (nearby.delete(temple.id)) changed = true;
     }
+    reminderStates.set(temple.id, state);
   }
   if (changed) renderArrival();
+  renderDebug();
 }
 
 function stopWatch() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
   watchId = null;
+  if (restartTimer) window.clearTimeout(restartTimer);
+  restartTimer = null;
 }
 
 function watchInForeground() {
@@ -270,27 +367,40 @@ function watchInForeground() {
   $('locationStatus').textContent = '正在取得巡禮位置…';
   watchId = navigator.geolocation.watchPosition(handleWatch, error => {
     if (!touring || document.hidden) return;
-    if (error.code === 1) endTour();
+    addDebugEvent('定位錯誤', positionError(error));
+    if (error.code === 1) { endTour(); return; }
     $('locationStatus').textContent = positionError(error);
+    stopWatch();
+    restartTimer = window.setTimeout(() => {
+      restartTimer = null;
+      if (touring && !document.hidden) watchInForeground();
+    }, 5000);
+    renderDebug();
   }, locationOptions);
 }
 
 function endTour() {
   touring = false;
   stopWatch();
+  reminderStates.clear();
   nearby.clear();
   renderArrival();
   $('watchLocation').textContent = '開始巡禮';
   $('locationStatus').textContent = '已停止巡禮定位。';
+  addDebugEvent('巡禮', '定位監看已停止');
+  renderDebug();
 }
 
 $('locate').onclick = async () => {
   $('locate').disabled = true;
   $('locationStatus').textContent = '正在取得位置…';
   try {
-    const { coords } = await currentPosition();
+    const position = await currentPosition();
+    const { coords } = position;
+    lastPosition = position;
     showPosition(coords);
     $('locationStatus').textContent = '已取得目前位置。';
+    addDebugEvent('手動定位', `精度 ${Math.round(coords.accuracy)}m`);
   } catch (error) {
     $('locationStatus').textContent = positionError(error);
   } finally {
@@ -308,9 +418,11 @@ $('watchLocation').onclick = () => {
     return;
   }
   touring = true;
-  reminders.clear();
+  reminderStates.clear();
   $('watchLocation').textContent = '停止巡禮';
+  addDebugEvent('巡禮', '使用者啟動定位監看（僅前景）');
   watchInForeground();
+  renderDebug();
 };
 
 document.addEventListener('visibilitychange', () => {
@@ -319,9 +431,13 @@ document.addEventListener('visibilitychange', () => {
     stopWatch();
     nearby.clear();
     renderArrival();
+    addDebugEvent('頁面背景', '已停止網頁定位；iOS Safari/PWA 鎖屏不保證背景 GPS');
   } else {
     watchInForeground();
+    if (wakeLockRequested && !wakeLockSentinel) setWakeLock(true);
+    addDebugEvent('回到前景', '已嘗試恢復定位監看');
   }
+  renderDebug();
 });
 window.addEventListener('pagehide', stopWatch);
 window.addEventListener('pageshow', event => {
@@ -329,7 +445,9 @@ window.addEventListener('pageshow', event => {
 });
 
 async function verifyArrival(temple) {
-  const { coords } = await currentPosition();
+  const position = await currentPosition();
+  const { coords } = position;
+  if (Date.now() - position.timestamp > maxLocationAgeMs) throw new Error('定位資料已超過 30 秒，請重新取得位置後再打卡。');
   if (coords.accuracy > maxAccuracy) throw new Error('定位精度不足，請到空曠處再試。');
   const distance = distanceMetres(coords, temple);
   if (distance > radius) throw new Error(`距離約 ${Math.ceil(distance)} 公尺，請在 50 公尺內打卡。`);
@@ -443,6 +561,7 @@ $('checkinForm').onsubmit = async event => {
       throw new Error('無法儲存紀錄，請檢查裝置剩餘空間後再試。');
     }
     records.set(visit.id, visit);
+    addDebugEvent('打卡成功', `${selected.name}，GPS 驗證 ${verified ? '通過' : '未使用座標'}`);
     if (nearby.delete(visit.id)) renderArrival();
     $('modal').close();
     $('appStatus').textContent = verified ? '打卡完成，已收集這一站的印章。' : '已儲存這一站的參拜紀錄。';
@@ -467,6 +586,26 @@ async function removeVisit(id) {
     $('appStatus').textContent = '無法移除紀錄，請再試一次。';
   }
 }
+
+$('debugToggle').onclick = () => { $('debugPanel').hidden = false; renderDebug(); };
+$('debugClose').onclick = () => { $('debugPanel').hidden = true; };
+$('enableAudio').onclick = async () => {
+  try { await enableAudio(); $('appStatus').textContent = '提醒音效已啟用；僅於頁面保持前景時播放。'; }
+  catch (error) { $('appStatus').textContent = `無法啟用音效：${error.message}`; addDebugEvent('音效錯誤', error.message); }
+  renderDebug();
+};
+$('testAudio').onclick = async () => {
+  try { if (!audioEnabled) await enableAudio(); playArrivalSound(); addDebugEvent('音效測試', '已要求播放前景測試音'); }
+  catch (error) { addDebugEvent('音效錯誤', error.message); }
+  renderDebug();
+};
+$('wakeLock').onclick = () => setWakeLock(!wakeLockSentinel);
+$('exportDebug').onclick = () => {
+  const payload = { format: 'mazu-ios-field-debug', version: 1, exportedAt: new Date().toISOString(), userAgent: navigator.userAgent, standalone: isStandalone(), location: lastPosition ? { latitude: lastPosition.coords.latitude, longitude: lastPosition.coords.longitude, accuracy: lastPosition.coords.accuracy, timestamp: lastPosition.timestamp } : null, events: debugEvents };
+  const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })); link.download = `mazu-ios-field-debug-${new Date().toISOString().replace(/[:.]/g, '-')}.json`; link.click(); window.setTimeout(() => URL.revokeObjectURL(link.href), 1000); addDebugEvent('匯出', '已建立本機 JSON 測試紀錄');
+};
+loadDebugEvents();
+renderDebug();
 
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
