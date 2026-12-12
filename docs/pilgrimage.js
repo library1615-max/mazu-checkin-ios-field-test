@@ -72,6 +72,7 @@ function renderDebug() {
   $('debugEvents').replaceChildren(...debugEvents.slice(0, 20).map(entry => { const item = document.createElement('li'); item.textContent = `${formatTime(entry.time)}｜${entry.type}｜${entry.detail}`; return item; }));
   $('enableAudio').textContent = arrivalAudio.contextState === 'running' ? '提醒音效已啟用' : '啟用提醒音效';
   $('audioEnabled').checked = arrivalAudio.settings.enabled;
+  $('audioSound').value = arrivalAudio.settings.soundId;
   $('audioVolume').value = Math.round(arrivalAudio.settings.volume * 100);
   $('audioVolumeValue').textContent = `${Math.round(arrivalAudio.settings.volume * 100)}%`;
   $('audioRepeats').value = String(arrivalAudio.settings.repeats);
@@ -81,14 +82,15 @@ function renderDebug() {
 function stopArrivalSound(reason) { arrivalAudio.stop(reason); audioStatus = `鈴聲已停止：${reason}`; renderDebug(); }
 async function playArrivalSound(source, temple = arrivalTemple) {
   const started = await arrivalAudio.start(source);
-  audioStatus = started ? `正在播放 ${arrivalAudio.settings.repeats} 次長鈴聲` : '鈴聲未播放，請查看診斷紀錄。';
-  if (started && temple) addDebugEvent('鈴聲觸發', `${temple.name}；預定 ${arrivalAudio.settings.repeats} 次`);
+  const soundName = arrivalAudio.sounds[arrivalAudio.settings.soundId].name;
+  audioStatus = started ? `正在播放「${soundName}」；共 ${arrivalAudio.settings.repeats} 次` : '鈴聲未播放，請查看診斷紀錄。';
+  if (started && temple) addDebugEvent('鈴聲觸發', `${temple.name}；${soundName}；預定 ${arrivalAudio.settings.repeats} 次`);
   renderDebug();
   return started;
 }
 arrivalAudio.on(event => {
   const { type, detail, settings, playing, contextState } = event;
-  const text = detail.reason || (type === 'ring' ? `第 ${detail.count}/${detail.repeats} 次，音量 ${Math.round(detail.volume * 100)}%` : type === 'started' ? `開始 ${detail.repeats} 次長鈴聲` : type === 'completed' ? `完成 ${detail.count} 次播放` : type);
+  const text = detail.reason || (type === 'ring' ? `「${detail.sound}」第 ${detail.count}/${detail.repeats} 次，音量 ${Math.round(detail.volume * 100)}%` : type === 'started' ? `開始「${detail.sound}」${detail.repeats} 次播放` : type === 'completed' ? `完成「${detail.sound}」${detail.count} 次播放` : type);
   if (type === 'failure') audioStatus = `播放失敗：${text}`;
   else if (type === 'ring') audioStatus = `鈴聲播放中：${text}`;
   else if (type === 'stopped') audioStatus = `鈴聲已停止：${text}`;
@@ -606,6 +608,7 @@ async function removeVisit(id) {
 }
 
 $('debugToggle').onclick = () => { $('debugPanel').hidden = false; renderDebug(); };
+$('audioSettingsToggle').onclick = () => { $('debugPanel').hidden = false; $('audioSound').focus(); renderDebug(); };
 $('debugClose').onclick = () => { $('debugPanel').hidden = true; };
 $('enableAudio').onclick = async () => {
   const enabled = await arrivalAudio.enableFromGesture();
@@ -616,11 +619,12 @@ $('enableAudio').onclick = async () => {
 $('testAudio').onclick = async () => {
   if (arrivalAudio.contextState !== 'running' && !await arrivalAudio.enableFromGesture()) return;
   await playArrivalSound('test');
-  addDebugEvent('音效測試', `使用與抵達提醒相同的 2 秒鈴聲／${arrivalAudio.settings.repeats} 次排程`);
+  addDebugEvent('音效測試', `使用與抵達提醒相同的「${arrivalAudio.sounds[arrivalAudio.settings.soundId].name}」／${arrivalAudio.settings.repeats} 次排程`);
   renderDebug();
 };
 $('stopAudio').onclick = () => stopArrivalSound('手動停止測試鈴聲');
 $('audioEnabled').onchange = event => { arrivalAudio.update({ enabled: event.target.checked }); if (!event.target.checked) stopArrivalSound('音效設定已關閉'); audioStatus = event.target.checked ? '抵達提醒音效已開啟' : '抵達提醒音效已關閉，文字提醒仍會顯示。'; renderDebug(); };
+$('audioSound').onchange = event => { const selectedSound = arrivalAudio.sounds[event.target.value]; arrivalAudio.update({ soundId: event.target.value }); audioStatus = `已選擇「${selectedSound.name}」；切換時會停止原本播放。`; addDebugEvent('切換鈴聲', selectedSound.name); renderDebug(); };
 $('audioVolume').oninput = event => { arrivalAudio.update({ volume: Number(event.target.value) / 100 }); audioStatus = `App 內部音量已設為 ${event.target.value}%（不會突破系統音量）`; renderDebug(); };
 $('audioRepeats').onchange = event => { arrivalAudio.update({ repeats: Number(event.target.value) }); audioStatus = `鈴聲將重複 ${event.target.value} 次`; renderDebug(); };
 $('wakeLock').onclick = () => setWakeLock(!wakeLockSentinel);
