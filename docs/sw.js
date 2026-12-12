@@ -1,8 +1,8 @@
-const CACHE = 'mazu-checkin-v17';
+const CACHE = 'mazu-checkin-v18';
 const CACHE_PREFIX = 'mazu-checkin-';
 const ASSETS = [
-  './', './index.html', './journey-store.js', './journey-ui.js', './journey.css', './backup.css', './pilgrimage.js', './update-manager.js', './passport.js', './passport.css', './passport-cover.css', './passport-cover-image.css', './version.json',
-  './temple_data.json', './manifest.webmanifest', './icons/mazu-q-192.png',
+  './', './index.html', './journey-store.js', './arrival-audio.js', './journey-ui.js', './journey.css', './backup.css', './pilgrimage.js', './update-manager.js', './passport.js', './passport.css', './passport-cover.css', './passport-cover-image.css', './version.json',
+  './temple_data.json', './manifest.webmanifest', './audio/arrival-ring.wav', './icons/mazu-q-192.png',
   './icons/mazu-q-512.png', './images/flag.jpg', './images/passport-cover.png', './images/stamps/placeholder.svg',
   './images/stamps/stamp-manifest.json',
   './images/stamps/temple_01.webp', './images/stamps/temple_02.webp', './images/stamps/temple_03.webp', './images/stamps/temple_04.webp', './images/stamps/temple_05.webp',

@@ -26,8 +26,9 @@ let installPrompt;
 let currentJourney;
 let lastPosition;
 let restartTimer = null;
-let audioContext;
-let audioEnabled = false;
+const arrivalAudio = window.mazuArrivalAudio;
+let arrivalTemple = null;
+let audioStatus = '尚未由使用者啟用';
 let wakeLockSentinel = null;
 let wakeLockRequested = false;
 const debugEvents = [];
@@ -59,30 +60,42 @@ function renderDebug() {
     ['最近宮廟', nearest ? nearest.temple.name : '尚未取得'],
     ['宮廟距離', nearest ? `${Math.round(nearest.distance)} m` : '尚未取得'],
     ['最後定位更新', formatTime(lastPosition?.timestamp)],
-    ['音效', audioEnabled ? '已由使用者啟用（僅前景提醒）' : '未啟用'],
+    ['音效啟用狀態', arrivalAudio.settings.enabled ? '開啟' : '關閉'],
+    ['App 內部音量', `${Math.round(arrivalAudio.settings.volume * 100)}%`],
+    ['重複播放', `${arrivalAudio.settings.repeats} 次`],
+    ['鈴聲播放', arrivalAudio.playing ? '播放中' : '未播放'],
+    ['AudioContext', arrivalAudio.contextState],
     ['Wake Lock', wakeLockSentinel ? '保持螢幕開啟中' : (wakeLockRequested ? '要求中／暫不可用' : '未啟用')],
     ['頁面狀態', document.hidden ? '背景／鎖屏' : '前景']
   ];
   status.replaceChildren(...rows.flatMap(([label, value]) => { const dt = document.createElement('dt'); dt.textContent = label; const dd = document.createElement('dd'); dd.textContent = value; return [dt, dd]; }));
   $('debugEvents').replaceChildren(...debugEvents.slice(0, 20).map(entry => { const item = document.createElement('li'); item.textContent = `${formatTime(entry.time)}｜${entry.type}｜${entry.detail}`; return item; }));
-  $('enableAudio').textContent = audioEnabled ? '提醒音效已啟用' : '啟用提醒音效';
+  $('enableAudio').textContent = arrivalAudio.contextState === 'running' ? '提醒音效已啟用' : '啟用提醒音效';
+  $('audioEnabled').checked = arrivalAudio.settings.enabled;
+  $('audioVolume').value = Math.round(arrivalAudio.settings.volume * 100);
+  $('audioVolumeValue').textContent = `${Math.round(arrivalAudio.settings.volume * 100)}%`;
+  $('audioRepeats').value = String(arrivalAudio.settings.repeats);
+  $('audioStatus').textContent = audioStatus;
   $('wakeLock').textContent = wakeLockSentinel ? '關閉保持螢幕開啟' : '保持螢幕開啟';
 }
-async function enableAudio() {
-  const Context = window.AudioContext || window.webkitAudioContext;
-  if (!Context) throw new Error('此瀏覽器不支援 Web Audio。');
-  audioContext ||= new Context();
-  await audioContext.resume();
-  audioEnabled = audioContext.state === 'running';
-  addDebugEvent('音效', audioEnabled ? '使用者已啟用前景提醒音效' : '音效未能啟用');
-  return audioEnabled;
+function stopArrivalSound(reason) { arrivalAudio.stop(reason); audioStatus = `鈴聲已停止：${reason}`; renderDebug(); }
+async function playArrivalSound(source, temple = arrivalTemple) {
+  const started = await arrivalAudio.start(source);
+  audioStatus = started ? `正在播放 ${arrivalAudio.settings.repeats} 次長鈴聲` : '鈴聲未播放，請查看診斷紀錄。';
+  if (started && temple) addDebugEvent('鈴聲觸發', `${temple.name}；預定 ${arrivalAudio.settings.repeats} 次`);
+  renderDebug();
+  return started;
 }
-function playArrivalSound() {
-  if (!audioEnabled || !audioContext || document.hidden) return;
-  const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain();
-  oscillator.frequency.setValueAtTime(880, audioContext.currentTime); gain.gain.setValueAtTime(0.0001, audioContext.currentTime); gain.gain.exponentialRampToValueAtTime(0.16, audioContext.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.45);
-  oscillator.connect(gain).connect(audioContext.destination); oscillator.start(); oscillator.stop(audioContext.currentTime + 0.46);
-}
+arrivalAudio.on(event => {
+  const { type, detail, settings, playing, contextState } = event;
+  const text = detail.reason || (type === 'ring' ? `第 ${detail.count}/${detail.repeats} 次，音量 ${Math.round(detail.volume * 100)}%` : type === 'started' ? `開始 ${detail.repeats} 次長鈴聲` : type === 'completed' ? `完成 ${detail.count} 次播放` : type);
+  if (type === 'failure') audioStatus = `播放失敗：${text}`;
+  else if (type === 'ring') audioStatus = `鈴聲播放中：${text}`;
+  else if (type === 'stopped') audioStatus = `鈴聲已停止：${text}`;
+  else if (type === 'completed') audioStatus = '鈴聲播放完成';
+  addDebugEvent(`鈴聲 ${type}`, `${text}｜音量 ${Math.round(settings.volume * 100)}%｜AudioContext ${contextState}｜${playing ? '播放中' : '未播放'}`);
+  renderArrival(); renderDebug();
+});
 async function setWakeLock(enabled) {
   wakeLockRequested = enabled;
   if (!enabled) { await wakeLockSentinel?.release(); wakeLockSentinel = null; addDebugEvent('Wake Lock', '使用者已關閉'); renderDebug(); return; }
@@ -291,16 +304,17 @@ function showPosition(coords) {
 function renderArrival() {
   $('arrival').hidden = nearby.size === 0;
   $('arrival').replaceChildren();
-  for (const temple of nearby.values()) {
-    const row = document.createElement('p');
-    const message = document.createElement('span');
-    message.setAttribute('role', 'status');
-    message.textContent = `您已接近 ${temple.name}，可以拍照打卡。`;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.checkin = temple.id;
-    button.textContent = '拍照打卡';
-    row.append(message, button);
+  for (const entry of nearby.values()) {
+    const { temple, distance } = entry;
+    const title = document.createElement('strong'); title.textContent = '您已抵達宮廟！';
+    const message = document.createElement('span'); message.className = 'arrival-detail'; message.setAttribute('role', 'status'); message.textContent = `${temple.name}｜目前距離約 ${Math.round(distance)} 公尺`;
+    const sound = document.createElement('span'); sound.className = 'arrival-detail muted'; sound.textContent = arrivalAudio.playing ? `鈴聲播放中（${arrivalAudio.settings.repeats} 次）` : audioStatus;
+    const actions = document.createElement('div'); actions.className = 'arrival-actions';
+    const stop = document.createElement('button'); stop.type = 'button'; stop.dataset.stopArrival = temple.id; stop.textContent = '停止鈴聲';
+    const checkin = document.createElement('button'); checkin.type = 'button'; checkin.dataset.checkin = temple.id; checkin.textContent = '立即拍照打卡';
+    const later = document.createElement('button'); later.type = 'button'; later.className = 'secondary'; later.dataset.laterArrival = temple.id; later.textContent = '稍後打卡';
+    actions.append(stop, checkin, later);
+    const row = document.createElement('div'); row.append(title, message, sound, actions);
     $('arrival').append(row);
   }
 }
@@ -332,10 +346,11 @@ function handleWatch(position) {
       state.outsideSince = null;
       if (state.armed && !records.get(temple.id)?.verified) {
         state.armed = false;
-        nearby.set(temple.id, temple);
+        arrivalTemple = temple;
+        nearby.set(temple.id, { temple, distance });
         changed = true;
         addDebugEvent('50m 提醒', `${temple.name}，距離 ${Math.round(distance)}m，精度 ${Math.round(coords.accuracy)}m`);
-        playArrivalSound();
+        void playArrivalSound('arrival', temple);
       }
     } else if (distance >= rearmRadius) {
       if (state.outsideSince === null) state.outsideSince = Date.now();
@@ -382,6 +397,7 @@ function watchInForeground() {
 function endTour() {
   touring = false;
   stopWatch();
+  stopArrivalSound('停止巡禮');
   reminderStates.clear();
   nearby.clear();
   renderArrival();
@@ -429,6 +445,7 @@ document.addEventListener('visibilitychange', () => {
   if (!touring) return;
   if (document.hidden) {
     stopWatch();
+    stopArrivalSound('頁面進入背景');
     nearby.clear();
     renderArrival();
     addDebugEvent('頁面背景', '已停止網頁定位；iOS Safari/PWA 鎖屏不保證背景 GPS');
@@ -561,6 +578,7 @@ $('checkinForm').onsubmit = async event => {
       throw new Error('無法儲存紀錄，請檢查裝置剩餘空間後再試。');
     }
     records.set(visit.id, visit);
+    stopArrivalSound('打卡成功');
     addDebugEvent('打卡成功', `${selected.name}，GPS 驗證 ${verified ? '通過' : '未使用座標'}`);
     if (nearby.delete(visit.id)) renderArrival();
     $('modal').close();
@@ -590,19 +608,25 @@ async function removeVisit(id) {
 $('debugToggle').onclick = () => { $('debugPanel').hidden = false; renderDebug(); };
 $('debugClose').onclick = () => { $('debugPanel').hidden = true; };
 $('enableAudio').onclick = async () => {
-  try { await enableAudio(); $('appStatus').textContent = '提醒音效已啟用；僅於頁面保持前景時播放。'; }
-  catch (error) { $('appStatus').textContent = `無法啟用音效：${error.message}`; addDebugEvent('音效錯誤', error.message); }
+  const enabled = await arrivalAudio.enableFromGesture();
+  audioStatus = enabled ? '提醒音效已由使用者手勢啟用；僅於前景播放。' : '無法啟用提醒音效，請確認靜音模式與瀏覽器權限。';
+  $('appStatus').textContent = audioStatus;
   renderDebug();
 };
 $('testAudio').onclick = async () => {
-  try { if (!audioEnabled) await enableAudio(); playArrivalSound(); addDebugEvent('音效測試', '已要求播放前景測試音'); }
-  catch (error) { addDebugEvent('音效錯誤', error.message); }
+  if (arrivalAudio.contextState !== 'running' && !await arrivalAudio.enableFromGesture()) return;
+  await playArrivalSound('test');
+  addDebugEvent('音效測試', `使用與抵達提醒相同的 2 秒鈴聲／${arrivalAudio.settings.repeats} 次排程`);
   renderDebug();
 };
+$('stopAudio').onclick = () => stopArrivalSound('手動停止測試鈴聲');
+$('audioEnabled').onchange = event => { arrivalAudio.update({ enabled: event.target.checked }); if (!event.target.checked) stopArrivalSound('音效設定已關閉'); audioStatus = event.target.checked ? '抵達提醒音效已開啟' : '抵達提醒音效已關閉，文字提醒仍會顯示。'; renderDebug(); };
+$('audioVolume').oninput = event => { arrivalAudio.update({ volume: Number(event.target.value) / 100 }); audioStatus = `App 內部音量已設為 ${event.target.value}%（不會突破系統音量）`; renderDebug(); };
+$('audioRepeats').onchange = event => { arrivalAudio.update({ repeats: Number(event.target.value) }); audioStatus = `鈴聲將重複 ${event.target.value} 次`; renderDebug(); };
 $('wakeLock').onclick = () => setWakeLock(!wakeLockSentinel);
 $('exportDebug').onclick = () => {
-  const payload = { format: 'mazu-ios-field-debug', version: 1, exportedAt: new Date().toISOString(), userAgent: navigator.userAgent, standalone: isStandalone(), location: lastPosition ? { latitude: lastPosition.coords.latitude, longitude: lastPosition.coords.longitude, accuracy: lastPosition.coords.accuracy, timestamp: lastPosition.timestamp } : null, events: debugEvents };
-  const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })); link.download = `mazu-ios-field-debug-${new Date().toISOString().replace(/[:.]/g, '-')}.json`; link.click(); window.setTimeout(() => URL.revokeObjectURL(link.href), 1000); addDebugEvent('匯出', '已建立本機 JSON 測試紀錄');
+  const payload = { format: 'mazu-location-audio-debug', version: 2, exportedAt: new Date().toISOString(), userAgent: navigator.userAgent, standalone: isStandalone(), audio: { settings: arrivalAudio.settings, playing: arrivalAudio.playing, status: audioStatus, audioContext: arrivalAudio.contextState }, location: lastPosition ? { latitude: lastPosition.coords.latitude, longitude: lastPosition.coords.longitude, accuracy: lastPosition.coords.accuracy, timestamp: lastPosition.timestamp } : null, events: debugEvents };
+  const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })); link.download = `mazu-location-audio-debug-${new Date().toISOString().replace(/[:.]/g, '-')}.json`; link.click(); window.setTimeout(() => URL.revokeObjectURL(link.href), 1000); addDebugEvent('匯出', '已建立本機 JSON 測試紀錄');
 };
 loadDebugEvents();
 renderDebug();
@@ -610,6 +634,9 @@ renderDebug();
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.dataset.stopArrival) stopArrivalSound('使用者在抵達提醒停止鈴聲');
+  if (button.dataset.laterArrival) { stopArrivalSound('使用者選擇稍後打卡'); nearby.delete(button.dataset.laterArrival); renderArrival(); $('appStatus').textContent = '已停止鈴聲；巡禮定位仍持續進行。'; }
+  if (button.dataset.checkin && nearby.has(button.dataset.checkin)) stopArrivalSound('使用者選擇立即拍照打卡');
   const { panel, checkin, remove, stamp, info } = button.dataset;
   if (panel) selectPanel(panel);
   if (button.dataset.city) {

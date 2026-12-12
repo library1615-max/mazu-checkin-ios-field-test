@@ -1,12 +1,13 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "updatedAt": "2026-12-12",
   "changes": [
     "整合 35 枚正式宮廟數位印章，依固定 temple ID 對應。",
     "修整多年度巡禮按鈕、歷年收藏卡片與印章預覽介面。",
     "已封存旅程可經輸入確認文字後，以旅程 ID 精確永久刪除。",
     "新增非破壞性備份匯入、衝突預覽與 IndexedDB 還原交易。",
-    "iPhone 定位相容性：前景診斷、提醒重設、音效、Wake Lock 與 JSON 匯出。"
+    "iPhone 定位相容性：前景診斷、提醒重設、音效、Wake Lock 與 JSON 匯出。",
+    "抵達提醒改為離線長鈴聲：2 秒一響、間隔 0.5 秒，可設定 7 或 10 次、音量與停止控制。"
   ],
-  "cacheVersion": "mazu-checkin-v17"
+  "cacheVersion": "mazu-checkin-v18"
 }
