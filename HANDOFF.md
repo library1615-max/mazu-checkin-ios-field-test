@@ -144,7 +144,7 @@ SHA-256：555E03C1D0BCDA4B91D78E86DA2836BEF8DC6C8315CCAA2597A8798574F11864
 ### 開發基線與測試內容
 
 - 正式部署 SHA：`58118c37134da3d6499d01e8f38eb8ba55dbea25`；測試分支：`codex/v1-4-1-audio-test`；worktree：`C:\Users\MiracleMind_Admin\.codex\worktrees\v1-4-1-audio-test\mazu-checkin`。
-- 音效功能移植 SHA：`33a51c5c2748ab8725ba84db1abf5229b8bc09d7`；測試部署 SHA：待部署後填寫。
+- 音效功能移植 SHA：`33a51c5c2748ab8725ba84db1abf5229b8bc09d7`；測試部署 SHA：`0b837fd79f41c6a049e27aa428ca4f018812180e`，Pages 狀態 `built`。
 - 新增原創離線 WAV：44.1kHz、單聲道、2 秒；峰值 21716／32767，保留響度但避免削波。以 `HTMLAudioElement` 音量（預設 100%）播放，無法突破手機系統音量。
 - 每次鳴響 2 秒、間隔 0.5 秒；7 次為 17 秒、10 次為 24.5 秒。抵達與測試共用同一音檔、播放控制器與排程。
 - 已新增本機保存的音效開關、0–100% App 內部音量、7／10 次設定、測試與停止按鈕；不允許重疊播放。
@@ -156,7 +156,7 @@ SHA-256：555E03C1D0BCDA4B91D78E86DA2836BEF8DC6C8315CCAA2597A8798574F11864
 
 - 已通過 JS 語法、JSON／cache key、WAV RIFF 結構、2 秒時長、峰值不削波、介面與停止邏輯靜態檢查。
 - `node test/arrival-audio.test.mjs` 已驗證 7／10 次排程、手動停止後無後續排程、音效關閉時不啟動。這不是 iPhone 實機音量或瀏覽器播放驗證。
-- 尚待測試站 HTTPS／離線快取驗證、老師前景現地音量與抵達流程驗證；鎖屏背景 GPS／音效仍不得宣稱可靠。
+- 測試站 HTTPS／離線快取已驗證：核心文字檔與工作樹正規化比對一致，57 個快取資產可取得，WAV SHA-256 為 `85B596F09150D8F722F216546E1CB43161980DE8B52FD3E364FD1DB57D7F9940`。老師前景現地音量與抵達流程仍待驗證；鎖屏背景 GPS／音效仍不得宣稱可靠。
 - 未經使用者確認，不得推送 v1.4.1 至正式 `main` 或正式 Pages。v1.4.0 回復 tag `backup/pre-v1.4.0` 與正式內容 tag `v1.4.0` 均保留。
 
 ## 7. 實機驗證計畫
