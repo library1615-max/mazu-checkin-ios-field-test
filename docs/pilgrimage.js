@@ -11,6 +11,7 @@ const maxAccuracy = 30;
 const maxLocationAgeMs = 30000;
 const locationOptions = { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 };
 const photoInputs = ['photo1', 'photo2'];
+const reflectionLimit = 1000;
 const records = new Map();
 const reminderStates = new Map();
 const nearby = new Map();
@@ -167,7 +168,7 @@ function card(temple, recordOnly = false) {
     <div class="record-photos">${(visit.photos || []).map((blob, i) =>
       `<img loading="lazy" src="${photoUrl(blob, recordUrls)}" alt="打卡照片 ${i + 1}">`).join('')}</div>
     ${visit.reflection ? `<p class="reflection">${escapeHtml(visit.reflection)}</p>` : ''}` : '';
-  const action = recordOnly ? `<button data-remove="${escapeHtml(temple.id)}">取消紀錄</button>`
+  const action = recordOnly ? `<button data-checkin="${escapeHtml(temple.id)}">編輯打卡／心得</button><button data-remove="${escapeHtml(temple.id)}">取消紀錄</button>`
     : `<button data-checkin="${escapeHtml(temple.id)}">${hasCoordinates(temple) ? '拍照打卡' : '記錄參拜'}</button>`;
   return `<article class="card" ${recordOnly ? `id="record-${escapeHtml(temple.id)}" tabindex="-1"` : ''}>
     <div class="card-top"><div class="temple-icon">⛩️</div><div>
@@ -234,7 +235,7 @@ function selectPanel(id) {
 const informationEntries = {
   guide: {
     title: '使用說明',
-    body: `<h3>開始巡禮</h3><p>可從「宮廟探索」搜尋站點、查看地圖導航；需要時請點選「取得定位」查看目前位置。</p><h3>拍照打卡</h3><p>選擇站點後可拍攝或選取一至兩張照片，並留下最多 100 字心得。具有 GPS 座標的站點，儲存時會以 50 公尺距離及定位精度進行驗證。</p><h3>資料保存</h3><p>打卡紀錄、照片與印章僅保存在目前裝置的瀏覽器中；清除網站資料或更換裝置後可能無法保留。</p>`
+    body: `<h3>開始巡禮</h3><p>可從「宮廟探索」搜尋站點、查看地圖導航；需要時請點選「取得定位」查看目前位置。</p><h3>拍照打卡</h3><p>選擇站點後可拍攝或選取一至兩張照片，並留下最多 1,000 字心得。具有 GPS 座標的站點，儲存時會以 50 公尺距離及定位精度進行驗證。</p><h3>資料保存</h3><p>打卡紀錄、照片與印章僅保存在目前裝置的瀏覽器中；清除網站資料或更換裝置後可能無法保留。</p>`
   },
   terms: {
     title: '使用條款',
@@ -476,8 +477,10 @@ const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-
 function updateReflection() {
   const input = $('reflection');
   const text = segmenter ? Array.from(segmenter.segment(input.value), part => part.segment) : Array.from(input.value);
-  if (text.length > 100) input.value = text.slice(0, 100).join('');
-  $('reflectionCount').textContent = `${Math.min(text.length, 100)}／100 字`;
+  const remaining = reflectionLimit - text.length;
+  $('reflectionCount').textContent = remaining >= 0 ? `${text.length.toLocaleString('zh-TW')}／${reflectionLimit.toLocaleString('zh-TW')} 字` : `${text.length.toLocaleString('zh-TW')}／${reflectionLimit.toLocaleString('zh-TW')} 字（請刪除 ${Math.abs(remaining).toLocaleString('zh-TW')} 字後再儲存）`;
+  $('reflectionCount').classList.toggle('limit-exceeded', remaining < 0);
+  return text.length;
 }
 
 function openCheckin(temple) {
@@ -559,7 +562,11 @@ $('checkinForm').onsubmit = async event => {
     $('checkinStatus').textContent = '請先拍攝或選擇第一張照片。';
     return;
   }
-  updateReflection();
+  const reflectionLength = updateReflection();
+  if (reflectionLength > reflectionLimit) {
+    $('checkinStatus').textContent = `心得超過 ${reflectionLimit.toLocaleString('zh-TW')} 字，請刪除 ${Math.abs(reflectionLimit - reflectionLength).toLocaleString('zh-TW')} 字後再儲存。內容尚未被截斷。`;
+    return;
+  }
   const reflection = $('reflection').value.trim();
   const verified = hasCoordinates(selected);
   const fields = [...photoInputs.map($), $('reflection'), $('confirm'), $('cancel')];

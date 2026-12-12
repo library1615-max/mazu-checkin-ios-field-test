@@ -1,52 +1,1016 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#9b3c39"><meta name="description" content="大甲媽祖遶境智慧打卡：宮廟巡禮、地圖導航、拍照與手機打卡紀錄。"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./passport.css"><link rel="stylesheet" href="./passport-cover.css"><link rel="stylesheet" href="./passport-cover-image.css"><link rel="stylesheet" href="./journey.css"><link rel="icon" href="./icons/mazu-q-192.png"><link rel="apple-touch-icon" href="./icons/mazu-q-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>大甲媽祖｜遶境智慧打卡</title><style>
-:root{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;color:#422d2b;background:#fff9f4}*{box-sizing:border-box}body{margin:0;padding-bottom:90px}button,input{font:inherit}button{cursor:pointer}header{background:#fffdf9;border-bottom:1px solid #f2e4db;position:sticky;top:0;z-index:5}.top{max-width:1050px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;color:#923b37;font-size:18px}.brand{display:flex;align-items:center;gap:9px;min-width:0}.brand img{width:42px;height:42px;border-radius:10px;object-fit:cover;flex-shrink:0}.tag{flex-shrink:0}
-.location{display:flex;align-items:center;gap:14px;margin:16px 0}.location-avatar{display:grid;place-items:center;width:56px;height:56px;border:1px solid #f2e4db;border-radius:50%;background:#fff;flex-shrink:0}.location-avatar img{height:43px;width:33px;object-fit:contain}.location-content{flex:1;min-width:0}.location-content h2{font-size:16px;margin:0 0 4px}.location-content p{margin:0}.location button,.location a{font:inherit;font-size:14px;font-weight:700;color:#923b37}.location button{padding:8px 12px;border:1px solid #e6c6ba;background:#fff9f4;border-radius:10px;flex-shrink:0}.location a{display:inline-block;margin-top:6px}.location a[hidden]{display:none}@media(max-width:360px){.top{gap:8px;padding-inline:12px}.brand{font-size:15px}.location{flex-wrap:wrap}.location-content{flex-basis:calc(100% - 70px)}}.tag{font-size:12px;background:#fff0e2;color:#a65a34;border-radius:20px;padding:7px 11px}.wrap{max-width:1050px;margin:auto;padding:18px}.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#ad4840,#d47c5d 75%,#efb179);border-radius:26px;padding:30px 25px;color:#fff;box-shadow:0 12px 30px #ab5a4b27}.hero:after{content:'🏮';position:absolute;right:12px;top:6px;font-size:115px;opacity:.21;transform:rotate(-15deg)}.eyebrow{font-size:13px;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(27px,5vw,42px);margin:11px 0 10px;line-height:1.3}.hero p{line-height:1.7;max-width:480px;margin:0;opacity:.95}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}.stat{background:white;border:1px solid #f1e4d9;border-radius:18px;padding:16px;text-align:center}.stat b{display:block;color:#a44c3f;font-size:26px}.stat small{color:#8d7165}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.section-head h2{margin:0;font-size:20px}.muted{font-size:13px;color:#91786e}.search{width:100%;padding:14px 16px;border:1px solid #e7d3c8;border-radius:15px;background:white;outline-color:#b85b4d}.filters{display:flex;overflow:auto;gap:8px;padding:14px 0 5px}.filters button{white-space:nowrap;background:white;color:#795d52;border:1px solid #ead6c8;border-radius:30px;padding:9px 15px}.filters button.active{background:#9f443e;color:white;border-color:#9f443e}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:13px}.card{background:#fff;border:1px solid #f0dfd5;border-radius:20px;padding:17px;box-shadow:0 5px 17px #673c2410}.card-top{display:flex;gap:12px;align-items:center}.temple-icon{width:48px;height:48px;display:grid;place-items:center;background:#fff1e2;border-radius:15px;font-size:25px}.card h3{margin:0 0 4px;font-size:18px}.chip{display:inline-block;background:#fff1e8;color:#a65e43;border-radius:20px;padding:5px 9px;font-size:12px;margin-top:12px}.chip.done{background:#e5f5e9;color:#287b4d}.actions{display:flex;gap:9px;margin-top:15px}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;border:1px solid #c78b7a;border-radius:12px;padding:11px 5px;font-weight:700;font-size:14px;color:#9b443d;background:#fff}.actions button{background:#9b443d;color:white;border-color:#9b443d}.notice{background:#fff6e9;border:1px solid #f1d9b5;color:#79553b;padding:14px 16px;border-radius:15px;font-size:13px;line-height:1.7;margin-top:16px}.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fffefa;border-top:1px solid #ebdacf;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:10}.bottom button{border:0;background:transparent;color:#92766d;display:flex;align-items:center;flex-direction:column;gap:3px;font-size:11px;min-width:80px}.bottom button.active{color:#9b443d;font-weight:800}.bottom span{font-size:22px}.panel{display:none}.panel.active{display:block}.progress{height:10px;background:#f2dfd2;border-radius:12px;overflow:hidden;margin:13px 0}.progress div{height:100%;background:#b65749;width:0}.install{border:0;border-radius:12px;background:#fff;color:#9b443d;font-weight:800;padding:11px 16px;margin-top:17px}.install[hidden]{display:none}.empty{padding:35px 15px;text-align:center;color:#9a8073;background:white;border-radius:18px}.sheet{background:#fffaf6;border-radius:25px 25px 0 0;padding:24px;width:100%;max-width:520px;max-height:90vh;overflow:auto}.sheet h2{margin:0 0 7px}.sheet p{color:#806a60;line-height:1.6}.sheet input{width:100%;margin:12px 0}.sheet button{border:0;background:#a34740;color:white;padding:13px;border-radius:12px;width:100%;font-weight:800}.sheet .secondary{background:#f1e2d8;color:#74463e;margin-top:9px}.foot{font-size:12px;text-align:center;color:#9a8275;margin:30px 0}@media(min-width:750px){.hero{padding:42px}.bottom{max-width:480px;left:50%;transform:translateX(-50%);border-radius:20px 20px 0 0;box-shadow:0 0 20px #422d2b16}}
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#9b3c39" />
+    <meta
+      name="description"
+      content="大甲媽祖遶境智慧打卡：宮廟巡禮、地圖導航、拍照與手機打卡紀錄。"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./passport.css" />
+    <link rel="stylesheet" href="./passport-cover.css" />
+    <link rel="stylesheet" href="./passport-cover-image.css" />
+    <link rel="stylesheet" href="./journey.css" />
+    <link rel="icon" href="./icons/mazu-q-192.png" />
+    <link rel="apple-touch-icon" href="./icons/mazu-q-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>大甲媽祖｜遶境智慧打卡</title>
+    <style>
+      :root {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Noto Sans TC",
+          sans-serif;
+        color: #422d2b;
+        background: #fff9f4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding-bottom: 90px;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      header {
+        background: #fffdf9;
+        border-bottom: 1px solid #f2e4db;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .top {
+        max-width: 1050px;
+        margin: auto;
+        padding: 13px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 850;
+        color: #923b37;
+        font-size: 18px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+      }
+      .brand img {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .tag {
+        flex-shrink: 0;
+      }
+      .location {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 16px 0;
+      }
+      .location-avatar {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border: 1px solid #f2e4db;
+        border-radius: 50%;
+        background: #fff;
+        flex-shrink: 0;
+      }
+      .location-avatar img {
+        height: 43px;
+        width: 33px;
+        object-fit: contain;
+      }
+      .location-content {
+        flex: 1;
+        min-width: 0;
+      }
+      .location-content h2 {
+        font-size: 16px;
+        margin: 0 0 4px;
+      }
+      .location-content p {
+        margin: 0;
+      }
+      .location button,
+      .location a {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        color: #923b37;
+      }
+      .location button {
+        padding: 8px 12px;
+        border: 1px solid #e6c6ba;
+        background: #fff9f4;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+      .location a {
+        display: inline-block;
+        margin-top: 6px;
+      }
+      .location a[hidden] {
+        display: none;
+      }
+      @media (max-width: 360px) {
+        .top {
+          gap: 8px;
+          padding-inline: 12px;
+        }
+        .brand {
+          font-size: 15px;
+        }
+        .location {
+          flex-wrap: wrap;
+        }
+        .location-content {
+          flex-basis: calc(100% - 70px);
+        }
+      }
+      .tag {
+        font-size: 12px;
+        background: #fff0e2;
+        color: #a65a34;
+        border-radius: 20px;
+        padding: 7px 11px;
+      }
+      .wrap {
+        max-width: 1050px;
+        margin: auto;
+        padding: 18px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(125deg, #ad4840, #d47c5d 75%, #efb179);
+        border-radius: 26px;
+        padding: 30px 25px;
+        color: #fff;
+        box-shadow: 0 12px 30px #ab5a4b27;
+      }
+      .hero:after {
+        content: "🏮";
+        position: absolute;
+        right: 12px;
+        top: 6px;
+        font-size: 115px;
+        opacity: 0.21;
+        transform: rotate(-15deg);
+      }
+      .eyebrow {
+        font-size: 13px;
+        letter-spacing: 2px;
+        font-weight: 700;
+      }
+      .hero h1 {
+        font-size: clamp(27px, 5vw, 42px);
+        margin: 11px 0 10px;
+        line-height: 1.3;
+      }
+      .hero p {
+        line-height: 1.7;
+        max-width: 480px;
+        margin: 0;
+        opacity: 0.95;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 17px;
+      }
+      .stat {
+        background: white;
+        border: 1px solid #f1e4d9;
+        border-radius: 18px;
+        padding: 16px;
+        text-align: center;
+      }
+      .stat b {
+        display: block;
+        color: #a44c3f;
+        font-size: 26px;
+      }
+      .stat small {
+        color: #8d7165;
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 24px 0 12px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .muted {
+        font-size: 13px;
+        color: #91786e;
+      }
+      .search {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #e7d3c8;
+        border-radius: 15px;
+        background: white;
+        outline-color: #b85b4d;
+      }
+      .filters {
+        display: flex;
+        overflow: auto;
+        gap: 8px;
+        padding: 14px 0 5px;
+      }
+      .filters button {
+        white-space: nowrap;
+        background: white;
+        color: #795d52;
+        border: 1px solid #ead6c8;
+        border-radius: 30px;
+        padding: 9px 15px;
+      }
+      .filters button.active {
+        background: #9f443e;
+        color: white;
+        border-color: #9f443e;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 13px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #f0dfd5;
+        border-radius: 20px;
+        padding: 17px;
+        box-shadow: 0 5px 17px #673c2410;
+      }
+      .card-top {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .temple-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        background: #fff1e2;
+        border-radius: 15px;
+        font-size: 25px;
+      }
+      .card h3 {
+        margin: 0 0 4px;
+        font-size: 18px;
+      }
+      .chip {
+        display: inline-block;
+        background: #fff1e8;
+        color: #a65e43;
+        border-radius: 20px;
+        padding: 5px 9px;
+        font-size: 12px;
+        margin-top: 12px;
+      }
+      .chip.done {
+        background: #e5f5e9;
+        color: #287b4d;
+      }
+      .actions {
+        display: flex;
+        gap: 9px;
+        margin-top: 15px;
+      }
+      .actions a,
+      .actions button {
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        border: 1px solid #c78b7a;
+        border-radius: 12px;
+        padding: 11px 5px;
+        font-weight: 700;
+        font-size: 14px;
+        color: #9b443d;
+        background: #fff;
+      }
+      .actions button {
+        background: #9b443d;
+        color: white;
+        border-color: #9b443d;
+      }
+      .notice {
+        background: #fff6e9;
+        border: 1px solid #f1d9b5;
+        color: #79553b;
+        padding: 14px 16px;
+        border-radius: 15px;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 16px;
+      }
+      .bottom {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-around;
+        background: #fffefa;
+        border-top: 1px solid #ebdacf;
+        padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
+        z-index: 10;
+      }
+      .bottom button {
+        border: 0;
+        background: transparent;
+        color: #92766d;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 11px;
+        min-width: 80px;
+      }
+      .bottom button.active {
+        color: #9b443d;
+        font-weight: 800;
+      }
+      .bottom span {
+        font-size: 22px;
+      }
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+      .progress {
+        height: 10px;
+        background: #f2dfd2;
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 13px 0;
+      }
+      .progress div {
+        height: 100%;
+        background: #b65749;
+        width: 0;
+      }
+      .install {
+        border: 0;
+        border-radius: 12px;
+        background: #fff;
+        color: #9b443d;
+        font-weight: 800;
+        padding: 11px 16px;
+        margin-top: 17px;
+      }
+      .install[hidden] {
+        display: none;
+      }
+      .empty {
+        padding: 35px 15px;
+        text-align: center;
+        color: #9a8073;
+        background: white;
+        border-radius: 18px;
+      }
+      .sheet {
+        background: #fffaf6;
+        border-radius: 25px 25px 0 0;
+        padding: 24px;
+        width: 100%;
+        max-width: 520px;
+        max-height: 90vh;
+        overflow: auto;
+      }
+      .sheet h2 {
+        margin: 0 0 7px;
+      }
+      .sheet p {
+        color: #806a60;
+        line-height: 1.6;
+      }
+      .sheet input {
+        width: 100%;
+        margin: 12px 0;
+      }
+      .sheet button {
+        border: 0;
+        background: #a34740;
+        color: white;
+        padding: 13px;
+        border-radius: 12px;
+        width: 100%;
+        font-weight: 800;
+      }
+      .sheet .secondary {
+        background: #f1e2d8;
+        color: #74463e;
+        margin-top: 9px;
+      }
+      .foot {
+        font-size: 12px;
+        text-align: center;
+        color: #9a8275;
+        margin: 30px 0;
+      }
+      @media (min-width: 750px) {
+        .hero {
+          padding: 42px;
+        }
+        .bottom {
+          max-width: 480px;
+          left: 50%;
+          transform: translateX(-50%);
+          border-radius: 20px 20px 0 0;
+          box-shadow: 0 0 20px #422d2b16;
+        }
+      }
 
-.location-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.location{flex-wrap:wrap}.location-content{min-width:180px}.arrival{margin:0 0 16px}.arrival button{margin:5px 8px 0 0}
-.sheet{max-height:calc(100vh - 24px);overflow:auto}.photo-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photo-fields input{width:100%}.photo-fields img,.record-photos img{display:block;width:100%;max-height:190px;object-fit:contain;border-radius:10px;background:#fff5ed}.photo-fields img[hidden]{display:none}
-.sheet textarea{font:inherit;width:100%;min-height:90px;padding:10px;border:1px solid #d8b9ab;border-radius:8px}.record-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.reflection{white-space:pre-wrap;overflow-wrap:anywhere}
-.stamp{border:2px dashed #bf897f;background:#fff6ed;color:#803933;border-radius:12px;padding:14px;font:inherit;text-align:center;overflow-wrap:anywhere}.stamp.locked{border-color:#dbcac0;color:#725d56;background:#fffaf6}.stamp strong,.stamp small{display:block}.stamp-mark{font-size:24px}.bottom button{min-width:0;flex:1}.sheet{border:1px solid #e6c6ba;border-radius:20px}.sheet::backdrop{background:#28161392}.stamp-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))}
-.service-section{margin-top:24px}.service-section h3{margin:0 0 5px;color:#803933;font-size:18px}.service-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:13px}.service-link{min-width:0;display:flex;align-items:center;gap:8px;padding:11px 9px;border:1px solid #ecd5c9;border-radius:14px;background:#fffdf9;color:#7b4940;font:inherit;font-weight:750;line-height:1.35;text-align:left;box-shadow:0 4px 12px #673c2409}.service-link:hover,.service-link:focus-visible{background:#fff1e7;border-color:#c77a67;outline:none}.service-icon{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:#fff0e5;font-size:16px}.service-link span:last-child{overflow-wrap:anywhere}.info-sheet{max-width:620px;border-radius:20px;margin:auto}.info-sheet .info-body{color:#6f584e;line-height:1.75}.info-sheet .info-body h3{color:#853c36;margin:17px 0 6px;font-size:17px}.info-sheet .info-body p{margin:7px 0}.info-sheet .info-body ul{padding-left:1.35em;margin:7px 0}.info-sheet .info-body li{margin:5px 0}.info-sheet .info-close{margin-top:18px}@media(max-width:749px){.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.service-link{padding:10px 7px;gap:6px;font-size:12px}.service-icon{width:24px;height:24px;flex-basis:24px;font-size:15px}}@media(max-width:360px){.service-link{font-size:11px;padding:9px 5px}.service-icon{display:none}}
-.debug-panel{margin:0 0 16px}.debug-panel h3{font-size:15px;margin:18px 0 7px}.debug-close{width:auto!important;padding:7px 10px!important;background:#f1e2d8!important;color:#74463e!important}.debug-status{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:7px 10px;margin:12px 0;font-size:13px}.debug-status dt{font-weight:700;color:#79553b}.debug-status dd{margin:0;overflow-wrap:anywhere}.debug-events{max-height:150px;overflow:auto;margin:0;padding-left:22px;font-size:12px;color:#6f584e}.debug-events li{margin:5px 0}.debug-panel .location-tools button{width:auto;padding:9px 10px}.audio-settings{display:grid;gap:10px;margin:12px 0;padding:12px;border:1px solid #ecd5c9;border-radius:12px;background:#fffaf6;font-size:13px}.audio-settings label{display:flex;align-items:center;gap:9px;font-weight:700;color:#79553b}.audio-settings input[type="range"]{flex:1}.audio-volume{display:grid!important;grid-template-columns:auto 1fr auto auto;gap:7px!important}.audio-volume output{min-width:42px;text-align:right}.audio-icon{font-size:17px;line-height:1}.arrival strong{display:block;font-size:18px;color:#8d3834}.arrival .arrival-detail{display:block;margin-top:5px}.arrival .arrival-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.arrival .arrival-actions button{margin:0}.arrival .arrival-actions button:first-child{grid-column:1/-1;background:#9b443d;color:#fff}.arrival .arrival-actions .secondary{background:#f1e2d8;color:#74463e}
-</style></head><body><header><div class="top"><div class="brand"><img src="./icons/mazu-q-192.png" width="42" height="42" alt="">大甲媽祖智慧打卡</div><div class="tag">手機巡禮版</div></div></header><main class="wrap"><section class="hero"><div class="eyebrow">DAJIA MAZU PILGRIMAGE</div><h1>跟著媽祖走，<br>平安一路同行。</h1><p>探索沿途宮廟、開啟地圖導航，記錄每一站的參拜足跡。</p><button id="install" class="install" hidden>＋ 安裝到手機主畫面</button></section><section class="card location" aria-labelledby="locationTitle">
-  <div class="location-avatar"><img src="./images/flag.jpg" alt="大甲媽祖旗"></div>
-  <div class="location-content">
-    <h2 id="locationTitle">我的 GPS 位置</h2>
-    <p class="muted" id="locationStatus" role="status">點選定位後可在地圖查看。</p>
-    <a id="locationMap" target="_blank" rel="noopener noreferrer" hidden>在 Google Maps 查看位置</a>
-  </div>
-  <div class="location-tools">
-    <button type="button" id="locate">取得定位</button>
-    <button type="button" id="watchLocation">開始巡禮</button>
-    <button type="button" id="audioSettingsToggle">提醒音效設定</button>
-    <button type="button" id="debugToggle">定位與音效診斷</button>
-  </div>
-</section><section id="arrival" class="card arrival" aria-label="抵達提醒" hidden></section><section id="debugPanel" class="card debug-panel" hidden aria-live="polite"><div class="section-head"><h2>定位與音效診斷</h2><button type="button" id="debugClose" class="debug-close">關閉</button></div><p class="muted">提醒音效需先由使用者手勢啟用；PWA 鎖屏或切換 App 時，網頁定位及音效都不保證持續。</p><section class="audio-settings" aria-label="抵達提醒音效設定"><h3>提醒音效設定</h3><label><input type="checkbox" id="audioEnabled" checked> 鈴聲開啟</label><label>選擇鈴聲 <select id="audioSound"><option value="cathedral">悠揚鐘聲</option><option value="musicBox">夢幻音樂盒</option><option value="jingle">歡樂鈴聲</option><option value="piano">溫馨鋼琴</option><option value="orchestra">悠揚樂章</option><option value="chime">清脆祝福鈴</option></select></label><label class="audio-volume"><span class="audio-icon" aria-hidden="true">🔇</span><input type="range" id="audioVolume" min="0" max="100" value="100" aria-label="App 內部音量"><output id="audioVolumeValue">100%</output><span class="audio-icon" aria-hidden="true">🔊</span></label><label>重複播放 <select id="audioRepeats"><option value="7">7 次（每段完整播放後間隔 0.5 秒）</option><option value="10" selected>10 次（每段完整播放後間隔 0.5 秒）</option></select></label><p class="muted" id="audioStatus">請先點選啟用提醒音效，讓 iPhone 允許播放。</p><div class="location-tools"><button type="button" id="enableAudio">啟用提醒音效</button><button type="button" id="testAudio">試聽鈴聲</button><button type="button" id="stopAudio">停止播放</button></div></section><dl id="debugStatus" class="debug-status"></dl><div class="location-tools"><button type="button" id="wakeLock">保持螢幕開啟</button><button type="button" id="exportDebug">匯出測試紀錄 JSON</button></div><h3>提醒與打卡觸發紀錄</h3><ol id="debugEvents" class="debug-events"></ol></section><p id="appStatus" role="status" class="muted"></p><div class="stats"><div class="stat"><b id="totalCount">32</b><small>宮廟站點</small></div><div class="stat"><b id="doneCount">0</b><small>完成打卡</small></div><div class="stat"><b id="percent">0%</b><small>巡禮進度</small></div></div><section id="explore" class="panel active"><div class="section-head"><h2>⛩️ 沿途宮廟</h2><span class="muted" id="results"></span></div><input class="search" id="search" placeholder="🔍 搜尋宮廟名稱、縣市或地區" aria-label="搜尋宮廟"><div class="filters" id="filters"></div><div class="grid" id="cards"></div></section><section id="records" class="panel"><div class="section-head"><h2>📸 我的打卡紀錄</h2></div><div class="progress"><div id="progressFill"></div></div><p class="muted">打卡資料保存在此裝置的瀏覽器中，清除網站資料後可能遺失。</p><div class="grid" id="recordCards"></div></section><section id="stamps" class="panel">
-  <div class="section-head"><h2>我的印章</h2><span class="muted" id="stampCount"></span></div>
-  <p class="muted">完成 GPS 驗證及拍照打卡後，就能收集該站印章。</p>
-  <div class="grid stamp-grid" id="stampCards"></div>
-</section>
-<section id="guide" class="panel"><div class="section-head"><h2>📱 手機安裝與使用</h2></div><div class="card"><h3>Android 安裝方式</h3><p>使用 Chrome 開啟本站，點選瀏覽器選單中的「安裝應用程式」或「加入主畫面」。</p><h3>iPhone 安裝方式</h3><p>使用 Safari 開啟本站，點選分享圖示，再選擇「加入主畫面」。</p><h3>拍照打卡</h3><p>每站可拍攝或選取一至兩張照片，並填寫最多 100 字心得。資料儲存在此裝置的瀏覽器中。</p></div><div class="notice">開啟「開始巡禮」並保留此頁在前景，即可收到已開放站點的 50 公尺提醒。其他站點可儲存參拜紀錄。鎖屏或切換到其他 App 時，定位提醒會暫停。</div><section class="service-section" aria-labelledby="serviceTitle"><h3 id="serviceTitle">系統資訊與服務</h3><p class="muted">使用前請先閱讀相關資訊與安全提醒。</p><div class="service-grid"><button type="button" class="service-link" data-info="guide"><span class="service-icon" aria-hidden="true">📖</span><span>使用說明</span></button><button type="button" class="service-link" data-info="terms"><span class="service-icon" aria-hidden="true">📜</span><span>使用條款</span></button><button type="button" class="service-link" data-info="privacy"><span class="service-icon" aria-hidden="true">🔒</span><span>隱私權政策</span></button><button type="button" class="service-link" data-info="safety"><span class="service-icon" aria-hidden="true">⚠️</span><span>巡禮安全須知</span></button><button type="button" class="service-link" data-info="feedback"><span class="service-icon" aria-hidden="true">💬</span><span>意見回饋</span></button><button type="button" class="service-link" data-info="about"><span class="service-icon" aria-hidden="true">🏮</span><span>關於本系統</span></button></div></section></section><div class="foot">大甲媽祖智慧打卡｜非官方遶境路線及非官方服務</div></main><nav class="bottom" aria-label="主選單"><button class="active" data-panel="explore"><span>⛩️</span>宮廟探索</button><button data-panel="records"><span>📸</span>打卡紀錄</button><button data-panel="stamps"><span>🏮</span>我的印章</button><button data-panel="guide"><span>📱</span>安裝說明</button></nav><dialog class="sheet" id="modal" aria-labelledby="modalTitle">
-  <form id="checkinForm">
-    <h2 id="modalTitle">拍照打卡</h2>
-    <p id="checkinMode" class="muted"></p>
-    <div class="photo-fields">
-      <label>第一張照片<input type="file" id="photo1" accept="image/*"><img id="preview1" alt="第一張照片預覽" hidden></label>
-      <label>第二張照片（選填）<input type="file" id="photo2" accept="image/*"><img id="preview2" alt="第二張照片預覽" hidden></label>
-    </div>
-    <label for="reflection">參拜心得（選填）</label>
-    <textarea id="reflection" rows="3" aria-describedby="reflectionCount"></textarea>
-    <p id="reflectionCount" class="muted">0／100 字</p>
-    <p id="checkinStatus" role="status"></p>
-    <button type="submit" id="confirm">儲存打卡</button>
-    <button type="button" id="cancel" class="secondary">取消</button>
-  </form>
-</dialog>
-<dialog class="sheet info-sheet" id="infoModal" aria-labelledby="infoTitle"><h2 id="infoTitle"></h2><div class="info-body" id="infoBody"></div><button type="button" class="secondary info-close" id="infoClose">關閉並返回安裝說明</button></dialog>
-<script src="./journey-store.js" defer></script>
-<script src="./arrival-audio.js" defer></script>
-<script src="./pilgrimage.js" defer></script>
-<script src="./update-manager.js" defer></script>
-<script src="./passport.js" defer></script>
-<script src="./journey-ui.js" defer></script>
-</body></html>
+      .location-tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .location {
+        flex-wrap: wrap;
+      }
+      .location-content {
+        min-width: 180px;
+      }
+      .arrival {
+        margin: 0 0 16px;
+      }
+      .arrival button {
+        margin: 5px 8px 0 0;
+      }
+      .sheet {
+        max-height: calc(100vh - 24px);
+        overflow: auto;
+      }
+      .photo-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .photo-fields input {
+        width: 100%;
+      }
+      .photo-fields img,
+      .record-photos img {
+        display: block;
+        width: 100%;
+        max-height: 190px;
+        object-fit: contain;
+        border-radius: 10px;
+        background: #fff5ed;
+      }
+      .photo-fields img[hidden] {
+        display: none;
+      }
+      .sheet textarea {
+        font: inherit;
+        width: 100%;
+        min-height: 180px;
+        padding: 12px;
+        border: 1px solid #d8b9ab;
+        border-radius: 10px;
+        line-height: 1.65;
+        resize: vertical;
+      }
+      .record-photos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .reflection {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.75;
+      }
+      .limit-exceeded {
+        color: #a43731 !important;
+        font-weight: 800;
+      }
+      .stamp {
+        border: 2px dashed #bf897f;
+        background: #fff6ed;
+        color: #803933;
+        border-radius: 12px;
+        padding: 14px;
+        font: inherit;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      .stamp.locked {
+        border-color: #dbcac0;
+        color: #725d56;
+        background: #fffaf6;
+      }
+      .stamp strong,
+      .stamp small {
+        display: block;
+      }
+      .stamp-mark {
+        font-size: 24px;
+      }
+      .bottom button {
+        min-width: 0;
+        flex: 1;
+      }
+      .sheet {
+        border: 1px solid #e6c6ba;
+        border-radius: 20px;
+      }
+      .sheet::backdrop {
+        background: #28161392;
+      }
+      .stamp-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+      }
+      .service-section {
+        margin-top: 24px;
+      }
+      .service-section h3 {
+        margin: 0 0 5px;
+        color: #803933;
+        font-size: 18px;
+      }
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 13px;
+      }
+      .service-link {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 9px;
+        border: 1px solid #ecd5c9;
+        border-radius: 14px;
+        background: #fffdf9;
+        color: #7b4940;
+        font: inherit;
+        font-weight: 750;
+        line-height: 1.35;
+        text-align: left;
+        box-shadow: 0 4px 12px #673c2409;
+      }
+      .service-link:hover,
+      .service-link:focus-visible {
+        background: #fff1e7;
+        border-color: #c77a67;
+        outline: none;
+      }
+      .service-icon {
+        display: grid;
+        place-items: center;
+        width: 27px;
+        height: 27px;
+        flex: 0 0 27px;
+        border-radius: 9px;
+        background: #fff0e5;
+        font-size: 16px;
+      }
+      .service-link span:last-child {
+        overflow-wrap: anywhere;
+      }
+      .info-sheet {
+        max-width: 620px;
+        border-radius: 20px;
+        margin: auto;
+      }
+      .info-sheet .info-body {
+        color: #6f584e;
+        line-height: 1.75;
+      }
+      .info-sheet .info-body h3 {
+        color: #853c36;
+        margin: 17px 0 6px;
+        font-size: 17px;
+      }
+      .info-sheet .info-body p {
+        margin: 7px 0;
+      }
+      .info-sheet .info-body ul {
+        padding-left: 1.35em;
+        margin: 7px 0;
+      }
+      .info-sheet .info-body li {
+        margin: 5px 0;
+      }
+      .info-sheet .info-close {
+        margin-top: 18px;
+      }
+      @media (max-width: 749px) {
+        .service-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .service-link {
+          padding: 10px 7px;
+          gap: 6px;
+          font-size: 12px;
+        }
+        .service-icon {
+          width: 24px;
+          height: 24px;
+          flex-basis: 24px;
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 360px) {
+        .service-link {
+          font-size: 11px;
+          padding: 9px 5px;
+        }
+        .service-icon {
+          display: none;
+        }
+      }
+      .debug-panel {
+        margin: 0 0 16px;
+      }
+      .debug-panel h3 {
+        font-size: 15px;
+        margin: 18px 0 7px;
+      }
+      .debug-close {
+        width: auto !important;
+        padding: 7px 10px !important;
+        background: #f1e2d8 !important;
+        color: #74463e !important;
+      }
+      .debug-status {
+        display: grid;
+        grid-template-columns: minmax(110px, 40%) 1fr;
+        gap: 7px 10px;
+        margin: 12px 0;
+        font-size: 13px;
+      }
+      .debug-status dt {
+        font-weight: 700;
+        color: #79553b;
+      }
+      .debug-status dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .debug-events {
+        max-height: 150px;
+        overflow: auto;
+        margin: 0;
+        padding-left: 22px;
+        font-size: 12px;
+        color: #6f584e;
+      }
+      .debug-events li {
+        margin: 5px 0;
+      }
+      .debug-panel .location-tools button {
+        width: auto;
+        padding: 9px 10px;
+      }
+      .audio-settings {
+        display: grid;
+        gap: 10px;
+        margin: 12px 0;
+        padding: 12px;
+        border: 1px solid #ecd5c9;
+        border-radius: 12px;
+        background: #fffaf6;
+        font-size: 13px;
+      }
+      .audio-settings label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 700;
+        color: #79553b;
+      }
+      .audio-settings input[type="range"] {
+        flex: 1;
+      }
+      .audio-volume {
+        display: grid !important;
+        grid-template-columns: auto 1fr auto auto;
+        gap: 7px !important;
+      }
+      .audio-volume output {
+        min-width: 42px;
+        text-align: right;
+      }
+      .audio-icon {
+        font-size: 17px;
+        line-height: 1;
+      }
+      .arrival strong {
+        display: block;
+        font-size: 18px;
+        color: #8d3834;
+      }
+      .arrival .arrival-detail {
+        display: block;
+        margin-top: 5px;
+      }
+      .arrival .arrival-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .arrival .arrival-actions button {
+        margin: 0;
+      }
+      .arrival .arrival-actions button:first-child {
+        grid-column: 1/-1;
+        background: #9b443d;
+        color: #fff;
+      }
+      .arrival .arrival-actions .secondary {
+        background: #f1e2d8;
+        color: #74463e;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <div class="brand">
+          <img
+            src="./icons/mazu-q-192.png"
+            width="42"
+            height="42"
+            alt=""
+          />大甲媽祖智慧打卡
+        </div>
+        <div class="tag">手機巡禮版</div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="eyebrow">DAJIA MAZU PILGRIMAGE</div>
+        <h1>跟著媽祖走，<br />平安一路同行。</h1>
+        <p>探索沿途宮廟、開啟地圖導航，記錄每一站的參拜足跡。</p>
+        <button id="install" class="install" hidden>＋ 安裝到手機主畫面</button>
+      </section>
+      <section class="card location" aria-labelledby="locationTitle">
+        <div class="location-avatar">
+          <img src="./images/flag.jpg" alt="大甲媽祖旗" />
+        </div>
+        <div class="location-content">
+          <h2 id="locationTitle">我的 GPS 位置</h2>
+          <p class="muted" id="locationStatus" role="status">
+            點選定位後可在地圖查看。
+          </p>
+          <a id="locationMap" target="_blank" rel="noopener noreferrer" hidden
+            >在 Google Maps 查看位置</a
+          >
+        </div>
+        <div class="location-tools">
+          <button type="button" id="locate">取得定位</button>
+          <button type="button" id="watchLocation">開始巡禮</button>
+          <button type="button" id="audioSettingsToggle">提醒音效設定</button>
+          <button type="button" id="debugToggle">定位與音效診斷</button>
+        </div>
+      </section>
+      <section
+        id="arrival"
+        class="card arrival"
+        aria-label="抵達提醒"
+        hidden
+      ></section>
+      <section
+        id="debugPanel"
+        class="card debug-panel"
+        hidden
+        aria-live="polite"
+      >
+        <div class="section-head">
+          <h2>定位與音效診斷</h2>
+          <button type="button" id="debugClose" class="debug-close">
+            關閉
+          </button>
+        </div>
+        <p class="muted">
+          提醒音效需先由使用者手勢啟用；PWA 鎖屏或切換 App
+          時，網頁定位及音效都不保證持續。
+        </p>
+        <section class="audio-settings" aria-label="抵達提醒音效設定">
+          <h3>提醒音效設定</h3>
+          <label
+            ><input type="checkbox" id="audioEnabled" checked /> 鈴聲開啟</label
+          ><label
+            >選擇鈴聲
+            <select id="audioSound">
+              <option value="cathedral">悠揚鐘聲</option>
+              <option value="musicBox">夢幻音樂盒</option>
+              <option value="jingle">歡樂鈴聲</option>
+              <option value="piano">溫馨鋼琴</option>
+              <option value="orchestra">悠揚樂章</option>
+              <option value="chime">清脆祝福鈴</option>
+            </select></label
+          ><label class="audio-volume"
+            ><span class="audio-icon" aria-hidden="true">🔇</span
+            ><input
+              type="range"
+              id="audioVolume"
+              min="0"
+              max="100"
+              value="100"
+              aria-label="App 內部音量"
+            /><output id="audioVolumeValue">100%</output
+            ><span class="audio-icon" aria-hidden="true">🔊</span></label
+          ><label
+            >重複播放
+            <select id="audioRepeats">
+              <option value="7">7 次（每段完整播放後間隔 0.5 秒）</option>
+              <option value="10" selected>
+                10 次（每段完整播放後間隔 0.5 秒）
+              </option>
+            </select></label
+          >
+          <p class="muted" id="audioStatus">
+            請先點選啟用提醒音效，讓 iPhone 允許播放。
+          </p>
+          <div class="location-tools">
+            <button type="button" id="enableAudio">啟用提醒音效</button
+            ><button type="button" id="testAudio">試聽鈴聲</button
+            ><button type="button" id="stopAudio">停止播放</button>
+          </div>
+        </section>
+        <dl id="debugStatus" class="debug-status"></dl>
+        <div class="location-tools">
+          <button type="button" id="wakeLock">保持螢幕開啟</button
+          ><button type="button" id="exportDebug">匯出測試紀錄 JSON</button>
+        </div>
+        <h3>提醒與打卡觸發紀錄</h3>
+        <ol id="debugEvents" class="debug-events"></ol>
+      </section>
+      <p id="appStatus" role="status" class="muted"></p>
+      <div class="stats">
+        <div class="stat"><b id="totalCount">32</b><small>宮廟站點</small></div>
+        <div class="stat"><b id="doneCount">0</b><small>完成打卡</small></div>
+        <div class="stat"><b id="percent">0%</b><small>巡禮進度</small></div>
+      </div>
+      <section id="explore" class="panel active">
+        <div class="section-head">
+          <h2>⛩️ 沿途宮廟</h2>
+          <span class="muted" id="results"></span>
+        </div>
+        <input
+          class="search"
+          id="search"
+          placeholder="🔍 搜尋宮廟名稱、縣市或地區"
+          aria-label="搜尋宮廟"
+        />
+        <div class="filters" id="filters"></div>
+        <div class="grid" id="cards"></div>
+      </section>
+      <section id="records" class="panel">
+        <div class="section-head"><h2>📸 我的打卡紀錄</h2></div>
+        <div class="progress"><div id="progressFill"></div></div>
+        <p class="muted">
+          打卡資料保存在此裝置的瀏覽器中，清除網站資料後可能遺失。
+        </p>
+        <div class="grid" id="recordCards"></div>
+      </section>
+      <section id="stamps" class="panel">
+        <div class="section-head">
+          <h2>我的印章</h2>
+          <span class="muted" id="stampCount"></span>
+        </div>
+        <p class="muted">完成 GPS 驗證及拍照打卡後，就能收集該站印章。</p>
+        <div class="grid stamp-grid" id="stampCards"></div>
+      </section>
+      <section id="guide" class="panel">
+        <div class="section-head"><h2>📱 手機安裝與使用</h2></div>
+        <div class="card">
+          <h3>Android 安裝方式</h3>
+          <p>
+            使用 Chrome
+            開啟本站，點選瀏覽器選單中的「安裝應用程式」或「加入主畫面」。
+          </p>
+          <h3>iPhone 安裝方式</h3>
+          <p>使用 Safari 開啟本站，點選分享圖示，再選擇「加入主畫面」。</p>
+          <h3>拍照打卡</h3>
+          <p>
+            每站可拍攝或選取一至兩張照片，並填寫最多 1,000
+            字心得。資料儲存在此裝置的瀏覽器中。
+          </p>
+        </div>
+        <div class="notice">
+          開啟「開始巡禮」並保留此頁在前景，即可收到已開放站點的 50
+          公尺提醒。其他站點可儲存參拜紀錄。鎖屏或切換到其他 App
+          時，定位提醒會暫停。
+        </div>
+        <section class="service-section" aria-labelledby="serviceTitle">
+          <h3 id="serviceTitle">系統資訊與服務</h3>
+          <p class="muted">使用前請先閱讀相關資訊與安全提醒。</p>
+          <div class="service-grid">
+            <button type="button" class="service-link" data-info="guide">
+              <span class="service-icon" aria-hidden="true">📖</span
+              ><span>使用說明</span></button
+            ><button type="button" class="service-link" data-info="terms">
+              <span class="service-icon" aria-hidden="true">📜</span
+              ><span>使用條款</span></button
+            ><button type="button" class="service-link" data-info="privacy">
+              <span class="service-icon" aria-hidden="true">🔒</span
+              ><span>隱私權政策</span></button
+            ><button type="button" class="service-link" data-info="safety">
+              <span class="service-icon" aria-hidden="true">⚠️</span
+              ><span>巡禮安全須知</span></button
+            ><button type="button" class="service-link" data-info="feedback">
+              <span class="service-icon" aria-hidden="true">💬</span
+              ><span>意見回饋</span></button
+            ><button type="button" class="service-link" data-info="about">
+              <span class="service-icon" aria-hidden="true">🏮</span
+              ><span>關於本系統</span>
+            </button>
+          </div>
+        </section>
+      </section>
+      <div class="foot">大甲媽祖智慧打卡｜非官方遶境路線及非官方服務</div>
+    </main>
+    <nav class="bottom" aria-label="主選單">
+      <button class="active" data-panel="explore">
+        <span>⛩️</span>宮廟探索</button
+      ><button data-panel="records"><span>📸</span>打卡紀錄</button
+      ><button data-panel="stamps"><span>🏮</span>我的印章</button
+      ><button data-panel="guide"><span>📱</span>安裝說明</button>
+    </nav>
+    <dialog class="sheet" id="modal" aria-labelledby="modalTitle">
+      <form id="checkinForm">
+        <h2 id="modalTitle">拍照打卡</h2>
+        <p id="checkinMode" class="muted"></p>
+        <div class="photo-fields">
+          <label
+            >第一張照片<input type="file" id="photo1" accept="image/*" /><img
+              id="preview1"
+              alt="第一張照片預覽"
+              hidden
+          /></label>
+          <label
+            >第二張照片（選填）<input
+              type="file"
+              id="photo2"
+              accept="image/*" /><img id="preview2" alt="第二張照片預覽" hidden
+          /></label>
+        </div>
+        <label for="reflection">參拜心得（選填）</label>
+        <textarea
+          id="reflection"
+          rows="8"
+          aria-describedby="reflectionCount"
+          placeholder="記錄今天的參拜心得、沿途的感動、遇見的人與故事……"
+        ></textarea>
+        <p id="reflectionCount" class="muted" aria-live="polite">0／1,000 字</p>
+        <p id="checkinStatus" role="status"></p>
+        <button type="submit" id="confirm">儲存打卡</button>
+        <button type="button" id="cancel" class="secondary">取消</button>
+      </form>
+    </dialog>
+    <dialog class="sheet info-sheet" id="infoModal" aria-labelledby="infoTitle">
+      <h2 id="infoTitle"></h2>
+      <div class="info-body" id="infoBody"></div>
+      <button type="button" class="secondary info-close" id="infoClose">
+        關閉並返回安裝說明
+      </button>
+    </dialog>
+    <script src="./journey-store.js" defer></script>
+    <script src="./arrival-audio.js" defer></script>
+    <script src="./pilgrimage.js" defer></script>
+    <script src="./update-manager.js" defer></script>
+    <script src="./passport.js" defer></script>
+    <script src="./journey-ui.js" defer></script>
+  </body>
+</html>

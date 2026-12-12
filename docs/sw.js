@@ -1,4 +1,4 @@
-const CACHE = 'mazu-checkin-ios-field-v19';
+const CACHE = 'mazu-checkin-ios-field-v20';
 const CACHE_PREFIX = 'mazu-checkin-';
 const ASSETS = [
   './', './index.html', './journey-store.js', './arrival-audio.js', './journey-ui.js', './journey.css', './backup.css', './pilgrimage.js', './update-manager.js', './passport.js', './passport.css', './passport-cover.css', './passport-cover-image.css', './version.json',

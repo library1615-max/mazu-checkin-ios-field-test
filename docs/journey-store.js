@@ -16,6 +16,8 @@
   const valid = visit => Boolean(visit?.verified && !visit.deleted);
   const isObject = value => Boolean(value && typeof value === 'object' && !Array.isArray(value));
   const text = (value, max = 5000) => typeof value === 'string' && value.length <= max;
+  const reflectionLength = value => typeof Intl.Segmenter === 'function' ? Array.from(new Intl.Segmenter('zh-Hant', { granularity: 'grapheme' }).segment(value || '')).length : Array.from(value || '').length;
+  const validReflection = value => value === undefined || (typeof value === 'string' && reflectionLength(value) <= 1000);
   const imageData = value => typeof value === 'string' && /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(value);
   const blobToDataUrl = blob => new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error('照片無法加入備份。')); reader.readAsDataURL(blob); });
   const dataUrlToBlob = async value => { if (!imageData(value)) throw new Error('備份含有不合法的照片資料。'); const response = await fetch(value); return response.blob(); };
@@ -27,7 +29,7 @@
   const active = async () => (await list()).find(j => j.status === 'active');
   const visits = async journeyId => (await tx(['journeyVisits'], 'readonly', t => getAll(t.objectStore('journeyVisits')))).filter(v => v.journeyId === journeyId && !v.deleted);
   const certificates = async () => tx(['journeyCertificates'], 'readonly', t => getAll(t.objectStore('journeyCertificates')));
-  async function saveVisit(journey, visit) { const entry = { ...visit, key: `${journey.id}:${visit.id}`, journeyId: journey.id, templeId: visit.id }; await tx(['journeyVisits','journeys'], 'readwrite', t => { t.objectStore('journeyVisits').put(entry); t.objectStore('journeys').put({ ...journey, firstCheckinAt: journey.firstCheckinAt || visit.time, lastCheckinAt: visit.time }); }); return entry; }
+  async function saveVisit(journey, visit) { if (!validReflection(visit.reflection)) throw new Error('心得超過 1,000 字，尚未儲存。'); const entry = { ...visit, key: `${journey.id}:${visit.id}`, journeyId: journey.id, templeId: visit.id }; await tx(['journeyVisits','journeys'], 'readwrite', t => { t.objectStore('journeyVisits').put(entry); t.objectStore('journeys').put({ ...journey, firstCheckinAt: journey.firstCheckinAt || visit.time, lastCheckinAt: visit.time }); }); return entry; }
   async function removeVisit(journeyId, templeId) { await tx(['journeyVisits'], 'readwrite', t => t.objectStore('journeyVisits').put({ key: `${journeyId}:${templeId}`, journeyId, templeId, id: templeId, deleted: true })); }
   async function archiveAndCreate(current, options) { const next = buildJourney(options.temples, options); await tx(['journeys'], 'readwrite', t => { t.objectStore('journeys').put({ ...current, status: 'archived', archivedAt: new Date().toISOString(), completedAt: options.completedAt || current.completedAt || null }); t.objectStore('journeys').put(next); }); return next; }
   async function saveCertificate(journey, certificate) { if (!journey?.id || !isObject(certificate)) throw new Error('無法儲存紀念證書。'); const entry = { journeyId: journey.id, createdAt: new Date().toISOString(), ...clone(certificate) }; await tx(['journeys','journeyCertificates'], 'readwrite', t => { t.objectStore('journeyCertificates').put(entry); t.objectStore('journeys').put({ ...journey, certificate: { createdAt: entry.createdAt, name: entry.name || '' } }); }); return entry; }
