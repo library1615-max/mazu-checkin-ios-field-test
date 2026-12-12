@@ -169,12 +169,13 @@ SHA-256：555E03C1D0BCDA4B91D78E86DA2836BEF8DC6C8315CCAA2597A8798574F11864
 - 功能測試部署 commit：`5f5808b899c5a28b1cd5a144ebf877019ed4356b`；版本 `1.4.1-audio-choice.1`、cache `mazu-checkin-ios-field-v19`，測試網址維持 https://library1615-max.github.io/mazu-checkin-ios-field-test/ 。線上已比對控制器與工作樹一致，六檔均 HTTP 200、SHA-256 一致且列入 Service Worker。
 - 已通過 JS 語法、控制器自動測試（六音源、完整播放後 0.5 秒、7／10 次、即時音量、停止、關閉）、Service Worker 64 項資產完整性檢查。尚未於 iPhone 實機確認 MP3 解碼、實際音量、使用者手勢、離線快取或背景／鎖屏行為。
 
-## 6F. v1.4.1 巡禮日記 1,000 字測試（獨立測試待部署）
+## 6F. v1.4.1 巡禮日記 1,000 字測試（獨立測試已部署）
 
 - 授權範圍：以 `3ec793217c674be64442d6e38d0e38103ac4e8e4` 的音效測試站為基線，建立 `codex/v1-4-1-journal-test`；正式網站、Android POC 與 iOS 原生 POC 未修改。
 - 將心得從 100 提升到 1,000 個 grapheme；支援中文、英文、數字、標點、Emoji、換行與貼上。超過時顯示需刪除字數、禁止儲存而不截斷。既有日記可完整開啟，不會因超過新上限被刪除或截斷。
 - 已更新輸入區、字數統計、儲存防護、既有打卡紀錄的編輯入口、使用說明、版本／cache 與 `PRODUCT_SPEC.md`；IndexedDB 結構、照片、印章、護照、證書與備份格式未變。備份／還原不含 100 字限制，既有長文仍保留。
-- 自動測試通過 100、101、999、1,000、1,001 字，及中文、Emoji、換行與長篇貼上；尚未以真實手機中文輸入法、IndexedDB 實際備份／還原或 iPhone PWA 完整互動驗證。六個 MP3 與其未確認散布授權限制保持不變。
+- 測試分支功能提交：`3c14088b7fd69f601496d233f7569583a595cc68`；Pages 建置提交：`0f3b78229cadab964745fbb79944c57f8603e025`。測試版為 `1.4.1-journal.1`，Service Worker cache 為 `mazu-checkin-ios-field-v20`，網址為 https://library1615-max.github.io/mazu-checkin-ios-field-test/ 。線上已確認版本檔、字數限制程式、提示文字、cache key、音效資產清單與六檔 MP3 均為預期內容／HTTP 200。
+- 自動測試通過 100、101、999、1,000、1,001 字，及中文、Emoji、換行與長篇貼上；尚未以真實手機中文輸入法、IndexedDB 實際備份／還原或 iPhone PWA 完整互動驗證。六個 MP3 與其未確認散布授權限制保持不變，仍不得正式發布。
 
 ## 7. 實機驗證計畫
 ### iPhone（版本稽核完成後優先）
